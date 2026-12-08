@@ -125,6 +125,28 @@ a:focus-visible { color: var(--color-accent); }
   }
 }
 
+/* Telefoon: contact staat onder de naam maar neemt geen plaats in de vaste header in,
+   zodat bij scrollen enkel "Liv Meysman — Graphic / Book design" bovenaan blijft staan */
+@media (max-width: 767.98px) {
+  .site-contact {
+    position: absolute;
+    top: calc(100% + 0.5rem);    /* zelfde afstand onder de naam als voorheen */
+    left: var(--site-gutter);
+    margin: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .site-header.is-scrolled .site-contact {
+    opacity: 0;
+    visibility: hidden;
+  }
+  /* Ruimte vrijhouden voor het contact (2 regels), zodat alles op dezelfde plek begint */
+  .site-main {
+    padding-top: calc(var(--header-space) - 1rem + 1.25rem + 2.8em);
+  }
+  /* Geen filter op telefoon */
+  .site-main .project-filter { display: none; }
+}
+
 /* ---------- Filter (All / Books / Other) ---------- */
 .project-filter {
   display: flex;
@@ -225,6 +247,16 @@ a:focus-visible { color: var(--color-accent); }
   }
   .project-card:hover .project-info,
   .project-card:focus-visible .project-info { opacity: 1; }
+}
+
+/* Telefoon: titel linksboven op het beeld, kleiner */
+@media (max-width: 767.98px) {
+  .project-info {
+    top: 0;
+    bottom: auto;
+    padding: 0.5rem 0.625rem;
+    font-size: 0.6875rem;   /* 11px */
+  }
 }
 
 /* Donker onderschrift voor lichte foto's (klasse is-dark op figcaption) */
