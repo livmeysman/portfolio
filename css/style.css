@@ -505,7 +505,7 @@ body.lightbox-open { overflow: hidden; }
   .about-intro {
     order: 2;
     flex: 0 0 calc(100% + 2 * var(--site-gutter));
-    margin: 13rem calc(-1 * var(--site-gutter)) 0;
+    margin: 15.5rem calc(-1 * var(--site-gutter)) 0;   /* ~1 cm lager dan voorheen (13rem) */
     padding: 0 var(--site-gutter) 0.75rem;   /* zelfde afstand als naam → lijn in de header */
     border-bottom: 1px solid #e3e5e8;
   }
