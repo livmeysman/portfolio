@@ -31,6 +31,10 @@
 /* Pagina verborgen tot alles geladen is (klasse wordt door main.js weggehaald) */
 html.is-loading body { visibility: hidden; }
 
+/* Niet zijwaarts kunnen schuiven (vooral op telefoon): alles wat breder is dan het scherm
+   wordt afgeknipt. "clip" i.p.v. "hidden", zodat de vaste header blijft werken. */
+html, body { overflow-x: clip; overscroll-behavior-x: none; }
+
 body {
   background: var(--color-bg);
   color: var(--color-text);
@@ -87,7 +91,8 @@ a:focus-visible { color: var(--color-accent); }
 }
 
 .site-name { color: var(--color-accent); }
-.site-name:hover { color: var(--color-text); }
+.site-name:hover { color: var(--color-accent); }   /* naam blijft altijd blauw */
+.about-name { color: var(--color-accent); }   /* naam in de intro op About ook blauw */
 
 .site-nav a {
   text-decoration: underline;
@@ -125,26 +130,16 @@ a:focus-visible { color: var(--color-accent); }
   }
 }
 
-/* Telefoon: contact staat onder de naam maar neemt geen plaats in de vaste header in,
-   zodat bij scrollen enkel "Liv Meysman — Graphic / Book design" bovenaan blijft staan */
+/* Telefoon: geen filter, en geen mail/Instagram in de header (behalve op About) */
 @media (max-width: 767.98px) {
-  .site-contact {
-    position: absolute;
-    top: calc(100% + 0.5rem);    /* zelfde afstand onder de naam als voorheen */
-    left: var(--site-gutter);
-    margin: 0;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-  .site-header.is-scrolled .site-contact {
-    opacity: 0;
-    visibility: hidden;
-  }
-  /* Ruimte vrijhouden voor het contact (2 regels), zodat alles op dezelfde plek begint */
-  .site-main {
-    padding-top: calc(var(--header-space) - 1rem + 1.25rem + 2.8em);
-  }
-  /* Geen filter op telefoon */
   .site-main .project-filter { display: none; }
+  .site-contact { display: none; }
+  /* Header-tekst iets kleiner op telefoon */
+  .site-header { font-size: 0.875rem; }   /* 14px i.p.v. 15.5px */
+  /* Alle tekst op telefoon even groot als de header (14px): About, projectteksten, footer */
+  :root { --font-size-base: 0.875rem; }
+  .site-footer { font-size: inherit; }
+  .site-nav { margin-left: auto; }        /* About tegen de rechterrand */
 }
 
 /* ---------- Filter (All / Books / Other) ---------- */
@@ -250,14 +245,52 @@ a:focus-visible { color: var(--color-accent); }
   .project-card:focus-visible .project-info { opacity: 1; }
 }
 
-/* Telefoon: titel linksboven op het beeld, kleiner */
+/* Enkel op telefoon zichtbaar (zie .show-mobile in het blok hieronder) */
+.show-mobile { display: none; }
+
+/* Telefoon, homepagina: beelden over de volle breedte, enkel een dunne lijn ertussen, geen namen */
 @media (max-width: 767.98px) {
-  .project-info {
-    top: 0;
-    bottom: auto;
-    padding: 0.5rem 0.625rem;
-    font-size: 0.6875rem;   /* 11px */
+  .page-home .project-info,
+  .page-home .project-hover { display: none; }
+
+  /* Beelden van rand tot rand (homepagina en projectpagina's): geen zijmarge rond het grid */
+  body:not(.page-about) .site-main > .px-site { padding-left: 0; padding-right: 0; }
+  .site-main .row.g-grid { margin-left: 0; margin-right: 0; }
+  .site-main .row.g-grid > * { padding-left: 0; padding-right: 0; }
+  /* Tekst op projectpagina's houdt wel zijn marge */
+  .project-text { padding-left: var(--site-gutter); padding-right: var(--site-gutter); }
+
+  /* Projectpagina: eerst de beelden, de tekst staat vast onderaan het scherm
+     en de beelden schuiven erboven voorbij */
+  .page-project .site-main { padding-top: 0; }
+  .page-project .row.g-grid > :has(> .project-text) {
+    order: 1 !important;          /* tekst na de beelden (overschrijft order-first) */
+    position: sticky;
+    bottom: 0;
+    z-index: 2;                   /* tekst ligt boven de beelden */
+    background: var(--color-bg);
+    border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
+  .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
+  .page-project .row.g-grid > :has(> .project-images) {
+    position: relative;
+    z-index: 1;
+  }
+  .page-project .project-images { background: var(--color-bg); }   /* witte lijntjes tussen de beelden */
+
+  /* Tekst die op telefoon wegvalt (span.hide-mobile) of enkel op telefoon verschijnt (span.show-mobile) */
+  .hide-mobile { display: none; }
+  .show-mobile { display: inline; }
+
+  /* Geen footer (© Liv Meysman) op projectpagina's */
+  .page-project .site-footer { display: none; }
+
+  /* Projecten starten direct onder de header */
+  .page-home .site-main { padding-top: 0; }
+
+  /* Dunne lijn onder de vaste header */
+  .page-home .site-header,
+  .page-about .site-header { border-bottom: 1px solid #e3e5e8; }
 }
 
 /* Donker onderschrift voor lichte foto's (klasse is-dark op figcaption) */
@@ -456,10 +489,48 @@ body.lightbox-open { overflow: hidden; }
   .about-right { padding-left: 1.5rem; }
 }
 
+/* Telefoon, About: mail/Instagram direct onder de header → intro lager → (lijn) →
+   Projects / Exhibitions → Other → Education, alles in dezelfde lettergrootte */
+.about-contact { display: none; }
+.about-education-heading { display: none; }   /* kop "Education" enkel op telefoon */
+@media (max-width: 767.98px) {
+  .page-about .site-main { padding-top: 0.875rem; }   /* socials vlak onder de grijze lijn van de header */
+  .about-row { margin-left: 0; margin-right: 0; }
+  .about-row > * { padding-left: 0; padding-right: 0; }
+  .about-left { display: contents; }          /* intro en scholen los van elkaar kunnen verplaatsen */
+
+  .about-contact { order: 1; width: 100%; display: block; font-style: normal; margin: 0; }
+
+  /* Intro een stuk lager, met daaronder een grijze lijn over de volle breedte */
+  .about-intro {
+    order: 2;
+    flex: 0 0 calc(100% + 2 * var(--site-gutter));
+    margin: 13rem calc(-1 * var(--site-gutter)) 0;
+    padding: 0 var(--site-gutter) 0.75rem;   /* zelfde afstand als naam → lijn in de header */
+    border-bottom: 1px solid #e3e5e8;
+  }
+
+  .about-right     { order: 3; margin-top: 1.5rem; }
+  .about-heading { text-align: center; }   /* "Projects / Exhibitions", "Other" en "Education" gecentreerd */
+  .about-education-heading { display: block; }
+  .about-education { order: 4; width: 100%; margin-top: 2.5rem; padding-bottom: 2rem; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
-  padding: 4rem 0 2.5rem;
+  padding: 0.75rem 0 2.5rem;   /* dicht onder de laatste foto */
   font-size: 0.78125rem; /* 12.5px */
 }
 .site-footer p { margin: 0; }
+
+/* Mail + Instagram onderaan de homepagina, enkel op telefoon */
+.footer-contact { display: none; }
+@media (max-width: 767.98px) {
+  .page-home .footer-contact {
+    display: block;
+    margin: 0.75rem 0 1.25rem;
+    font-style: normal;
+    font-size: 0.875rem;          /* zelfde als de header op telefoon */
+  }
+}
 .site-version { margin-left: 0.25em; }
