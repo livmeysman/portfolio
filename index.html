@@ -19,7 +19,7 @@
   <!-- Pagina pas tonen als alles geladen is (zonder JavaScript gewoon meteen tonen) -->
   <script>document.documentElement.classList.add('is-loading');</script>
 </head>
-<body>
+<body class="page-home">
 
   <!-- ===== Header ===== -->
   <header class="site-header">
@@ -37,8 +37,7 @@
         <div class="col-12 col-md-4">
           <address class="site-contact">
             <a href="mailto:liv.meysman@outlook.com">liv.meysman@outlook.com</a><br>
-            <a href="https://www.instagram.com/livmeysman/" target="_blank" rel="noopener">@livmeysman</a><br>
-            <a href="tel:+32468303386">+32468303386</a>
+            <a href="https://www.instagram.com/livmeysman/" target="_blank" rel="noopener">@livmeysman</a>
           </address>
         </div>
       </div>
@@ -48,40 +47,20 @@
   <!-- ===== Projectoverzicht ===== -->
   <main class="site-main">
     <div class="container-fluid px-site">
+      <!-- Filter: All / Books / Other (categorie per project via data-category) -->
+      <nav class="project-filter" aria-label="Filter projecten">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="books" aria-pressed="false">Books</button>
+        <button type="button" data-filter="other" aria-pressed="false">Other</button>
+      </nav>
+
       <div class="row g-grid" id="project-grid">
 
         <!-- Kopieer dit blok per project -->
-        <div class="col-12 col-md-6">
-          <a href="dustjackets.html" class="project-card">
-            <figure class="project-figure">
-              <img src="images/dustjackets/dustjackets-8.jpeg" alt="Dust Jackets Are Wack and Must Be Burned" loading="lazy">
-              <!-- Tweede beeld, verschijnt bij hover (optioneel) -->
-              <img class="project-hover" src="images/dustjackets/dustjackets-1.jpeg" alt="" aria-hidden="true" loading="lazy">
-              <figcaption class="project-info">
-                <span class="project-title">Dust Jackets Are Wack and Must Be Burned</span> <span class="project-year">2024</span>
-              </figcaption>
-            </figure>
-          </a>
-        </div>
-        <!-- /einde projectblok -->
-
-        <div class="col-12 col-md-6">
-          <a href="decollage.html" class="project-card">
-            <figure class="project-figure">
-              <img src="images/decollage/decollage-4.jpeg" alt="Decollage — boekomslag" loading="lazy">
-              <img class="project-hover" src="images/decollage/decollage-2.jpeg" alt="" aria-hidden="true" loading="lazy">
-              <figcaption class="project-info">
-                <span class="project-title">Decollage</span>
-              </figcaption>
-            </figure>
-          </a>
-        </div>
-
-        <div class="col-12 col-md-6">
+        <div class="col-12 col-md-6" data-category="other">
           <a href="bookshop.html" class="project-card">
             <figure class="project-figure">
               <img src="images/bookshop/bookshop-1.jpeg" alt="Affiche voor de KASK Graduation Bookshop tussen bloemen" loading="lazy">
-              <img class="project-hover" src="images/bookshop/bookshop-2.jpeg" alt="" aria-hidden="true" loading="lazy">
               <figcaption class="project-info">
                 <span class="project-title">KASK Graduation Bookshop (2026)</span>
               </figcaption>
@@ -89,34 +68,145 @@
           </a>
         </div>
 
-        <div class="col-12 col-md-6">
-          <a href="project-detail.html" class="project-card">
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="decollage.html" class="project-card">
             <figure class="project-figure">
-              <img src="images/project-04.jpg" alt="Projecttitel 4" loading="lazy">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 1%; --dy: 2%;" src="images/decollage/decollage-1.jpeg" alt="Décollage — boekomslag" loading="lazy">
               <figcaption class="project-info">
-                <span class="project-title">Projecttitel 4</span> <span class="project-year">2023</span>
+                <span class="project-title">Décollage (2025)</span>
               </figcaption>
             </figure>
           </a>
         </div>
 
-        <div class="col-12 col-md-6">
-          <a href="project-detail.html" class="project-card">
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="perilla.html" class="project-card">
             <figure class="project-figure">
-              <img src="images/project-05.jpg" alt="Projecttitel 5" loading="lazy">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 0%; --dy: -1%;" src="images/perilla/perilla-1.jpg" alt="Perilla Tea" loading="lazy">
               <figcaption class="project-info">
-                <span class="project-title">Projecttitel 5</span> <span class="project-year">2023</span>
+                <span class="project-title">Perilla Tea (2025)</span>
               </figcaption>
             </figure>
           </a>
         </div>
 
-        <div class="col-12 col-md-6">
-          <a href="project-detail.html" class="project-card">
+        <div class="col-12 col-md-6" data-category="other">
+          <a href="graduation.html" class="project-card">
             <figure class="project-figure">
-              <img src="images/project-06.jpg" alt="Projecttitel 6" loading="lazy">
+              <img src="images/graduation/graduation-1.jpg" alt="KASK Graduation Campagne" loading="lazy">
               <figcaption class="project-info">
-                <span class="project-title">Projecttitel 6</span> <span class="project-year">2022</span>
+                <span class="project-title">KASK Graduation Campagne (2026)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="dustjackets.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 2.5%; --dy: 1%;" src="images/dustjackets/dustjackets-1.jpeg" alt="Dust Jackets Are Wack and Must Be Burned" loading="lazy">
+              <!-- Tweede beeld, verschijnt bij hover (optioneel) -->
+              <figcaption class="project-info">
+                <span class="project-title">Dust Jackets Are Wack and Must Be Burned (2024)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="niceweather.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 1%; --dy: 1%;" src="images/niceweather/niceweather-1.jpeg" alt="Nice Weather and Other Pretty Details of Daily Life" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">Nice Weather and Other Pretty Details of Daily Life (2023)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="other">
+          <a href="dorien.html" class="project-card">
+            <figure class="project-figure">
+              <img src="images/dorien/dorien-1.jpg" alt="The Soft and Lovely Silvers are Now Falling on My Shoulder — Dorien De Kesel" loading="lazy">
+              <figcaption class="project-info is-dark">
+                <span class="project-title">The Soft and Lovely Silvers are Now Falling on My Shoulder — Dorien De Kesel (2026)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="folded.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.04; --dx: 1%; --dy: -1.5%;" src="images/folded/folded-1.jpeg" alt="A Folded Affair" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">A Folded Affair (2025)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="other">
+          <a href="flyout.html" class="project-card">
+            <figure class="project-figure">
+              <img src="images/flyout/flyout-1.jpg" alt="Fly Out in Twos" loading="lazy">
+              <figcaption class="project-info is-dark">
+                <span class="project-title">Fly Out in Twos (2025)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="magic.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 2%; --dy: 3%;" src="images/magic/magic-1.jpg?v=2" alt="Within the Magic Circle" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">Within the Magic Circle (2025)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="firstthing.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 2.5%; --dy: -1%;" src="images/firstthing/firstthing-1.jpg" alt="The First Thing that Comes to Mind" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">The First Thing that Comes to Mind (2025)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="thanks.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 1%; --dy: -2%;" src="images/thanks/thanks-1.jpg" alt="And Then I Said Thanks for the Tea" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">And Then I Said Thanks for the Tea (2024)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="books">
+          <a href="teatogo.html" class="project-card">
+            <figure class="project-figure">
+              <img class="book-zoom" style="--zoom: 1.1; --dx: 3%; --dy: 1.5%;" src="images/teatogo/teatogo-1.jpeg" alt="Tea To Go" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">Tea To Go (2024)</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-6" data-category="other">
+          <a href="think.html" class="project-card">
+            <figure class="project-figure">
+              <img src="images/think/think-01.jpg" alt="To Read It Again, To Think About It, To Read It Aloud" loading="lazy">
+              <figcaption class="project-info">
+                <span class="project-title">To Read It Again, To Think About It, To Read It Aloud (2025)</span>
               </figcaption>
             </figure>
           </a>
@@ -139,3 +229,4 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+  

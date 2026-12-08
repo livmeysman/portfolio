@@ -12,17 +12,17 @@
   /* Typografie — naam van de font-family vind je in je Adobe Fonts web project */
   --font-serif: "dejanire-text", Georgia, "Times New Roman", serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-size-base: 1rem;       /* 16px */
+  --font-size-base: 0.96875rem; /* 15.5px */
 
   /* Ritme */
-  --site-gutter: 1rem;          /* zijmarge pagina (mobiel) */
-  --grid-gap: 0.75rem;          /* ruimte tussen beelden */
+  --site-gutter: 2.3mm;         /* zijmarge pagina (mobiel, ~9px) */
+  --grid-gap: 1px;              /* ruimte tussen beelden: dunst mogelijke lijn */
   --header-space: 4rem;         /* witruimte onder header */
 }
 
 @media (min-width: 768px) {
   :root {
-    --site-gutter: 1.75rem;      /* ~28px */
+    --site-gutter: 4mm;          /* ~15px */
     --header-space: 10rem;
   }
 }
@@ -101,11 +101,57 @@ a:focus-visible { color: var(--color-accent); }
 }
 
 @media (min-width: 768px) {
+  /* Header-balk zo hoog als de naam; contact hangt rechtsboven erbuiten */
   .site-contact {
+    position: absolute;
+    top: 0.875rem;               /* zelfde als padding-top van de header */
+    right: var(--site-gutter);
     margin-top: 0;
     text-align: right;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  /* Homepagina: contact verdwijnt bij scrollen */
+  .page-home .site-header.is-scrolled .site-contact {
+    opacity: 0;
+    visibility: hidden;
   }
 }
+
+/* Tablet: beelden lopen onder het contact door, dus daar verdwijnt het op elke pagina */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .site-header.is-scrolled .site-contact {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Filter (All / Books / Other) ---------- */
+.project-filter {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2.75rem;
+  margin-bottom: calc(1.25rem - 1.5mm);   /* ruimte tot de beelden */
+  /* Filter schuift omhoog, zodat de beelden op dezelfde hoogte blijven als zonder filter */
+  margin-top: calc(-1.4em - 1.25rem + 1.5mm);
+}
+.project-filter button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.project-filter button:hover,
+.project-filter button[aria-pressed="true"] { color: var(--color-accent); }
+
+/* Bij Books en Other geen hoverbeeld, alleen bij All */
+#project-grid[data-filter="books"] .project-hover,
+#project-grid[data-filter="other"] .project-hover { display: none; }
 
 /* ---------- Projectgrid ---------- */
 .project-card {
@@ -130,6 +176,12 @@ a:focus-visible { color: var(--color-accent); }
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .project-figure img.is-loaded { opacity: 1; }
+
+/* Inzoomen op de boeken (homepagina): overal evenveel zoom, zodat de verhoudingen
+   tussen de boeken kloppen. --zoom = inzoomen, --dx/--dy = boek naar het midden schuiven */
+.project-figure img.book-zoom {
+  transform: scale(var(--zoom, 1)) translate(var(--dx, 0%), var(--dy, 0%));
+}
 .project-figure img.is-broken { visibility: hidden; }
 
 
@@ -157,13 +209,28 @@ a:focus-visible { color: var(--color-accent); }
   column-gap: 0.4em;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
   color: #e6e6e6;
   pointer-events: none;
 }
 .project-title,
 .project-year { color: #e6e6e6; }
+
+/* Titel alleen tonen bij hover (op toestellen met muis); op telefoon/tablet altijd zichtbaar */
+@media (hover: hover) {
+  .project-info {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .project-card:hover .project-info,
+  .project-card:focus-visible .project-info { opacity: 1; }
+}
+
+/* Donker onderschrift voor lichte foto's (klasse is-dark op figcaption) */
+.project-info.is-dark,
+.project-info.is-dark .project-title,
+.project-info.is-dark .project-year { color: #b4b4b4; }
 
 @media (prefers-reduced-motion: reduce) {
   .project-figure img,
@@ -185,19 +252,28 @@ a:focus-visible { color: var(--color-accent); }
   background: var(--color-placeholder);
 }
 
+/* Beeld dat niet precies 4:3 is: licht inzoomen zodat er geen donkere randen zijn */
+.project-images img.fill-frame { object-fit: cover; }
+
 .project-text {
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;   /* 14px */
   line-height: 1.3;
   padding-bottom: 2rem;
 }
-.project-text p { margin: 0 0 1.3em; }
+.project-text p { margin: 0 0 1.3em; text-wrap: pretty; }   /* geen los woord op de laatste regel */
 .project-text p:last-child { margin-bottom: 0; }
+
+/* Citaat (Within the Magic Circle): spatiëring per regel bijgesteld zodat de regels mooi uitlopen */
+.quote-fit { text-wrap: wrap; letter-spacing: -0.02em; }   /* iets nauwer, zodat "them." op de regel past */
+.quote-fit::first-line { letter-spacing: -0.01em; }         /* eerste regel een heel klein beetje breder */
+.quote-fit .quote-source { letter-spacing: normal; }
+.line-fit { letter-spacing: -0.02em; }   /* regel iets nauwer, zodat het laatste woord nog past */
 
 /* Titel in de serif, zelfde grootte als de lopende tekst */
 .project-heading {
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 0.875rem;   /* 14px */
   font-weight: 400;
   line-height: 1.3;
   margin: 0 0 1.5em;
@@ -206,6 +282,12 @@ a:focus-visible { color: var(--color-accent); }
 .project-counter { display: none; }
 
 @media (min-width: 992px) {
+  /* Homepagina: zelfde startlijn als detailpagina (berekend in main.js) */
+  .site-main:has(#project-grid) {
+    --home-extra-offset: 3rem;  /* extra ruimte bovenaan: groter = beelden lager */
+    padding-top: calc(var(--home-main-padding, calc(var(--header-space) - 1rem)) + var(--home-extra-offset));
+  }
+
   .page-project .site-main {
     padding-top: var(--project-main-padding, calc(var(--header-space) - 1rem));
   }
@@ -344,6 +426,6 @@ body.lightbox-open { overflow: hidden; }
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 4rem 0 2.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.78125rem; /* 12.5px */
 }
 .site-footer p { margin: 0; }

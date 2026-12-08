@@ -2,6 +2,18 @@
    Liv Meysman — Portfolio
    ========================================================== */
 
+/* Accentkleur wisselt bij elke refresh: blauw, groen of paars (nooit twee keer na elkaar dezelfde) */
+(() => {
+  const colors = ['#1fb7fd'];
+  let last = null;
+  try { last = localStorage.getItem('accent'); } catch (e) {}
+  const others = colors.filter((c) => c !== last);
+  const options = others.length ? others : colors;
+  const pick = options[Math.floor(Math.random() * options.length)];
+  document.documentElement.style.setProperty('--color-accent', pick);
+  try { localStorage.setItem('accent', pick); } catch (e) {}
+})();
+
 /* Pagina tonen zodra alles geladen is (na max. 8 seconden in elk geval) */
 (() => {
   const show = () => document.documentElement.classList.remove('is-loading');
@@ -21,6 +33,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', setHeaderHeight);
   }
 
+  /* Klasse is-scrolled op de header zodra je naar beneden scrolt (contact verbergen) */
+  if (siteHeader) {
+    const updateScrolled = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', updateScrolled, { passive: true });
+    updateScrolled();
+  }
+
   /* Jaartal in footer */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -37,6 +56,44 @@ document.addEventListener('DOMContentLoaded', () => {
       img.addEventListener('error', broken, { once: true });
     }
   });
+
+  /* ---------- Homepagina: beelden starten op dezelfde lijn als op de detailpagina ---------- */
+  const grid = document.getElementById('project-grid');
+  const homeMain = grid ? grid.closest('.site-main') : null;
+  if (grid && homeMain) {
+    const desktop = window.matchMedia('(min-width: 992px)');
+    const layoutHome = () => {
+      homeMain.style.removeProperty('--home-main-padding');
+      if (!desktop.matches) return;
+
+      // Zelfde berekening als op de detailpagina (eerste beeld in col-lg-7, 4:3)
+      const gap = parseFloat(getComputedStyle(grid).getPropertyValue('--bs-gutter-x')) || 0;
+      const detailWidth = grid.offsetWidth * 7 / 12 - gap;
+      const detailHeight = detailWidth * 3 / 4;
+      const peek = Math.round(window.innerHeight * 0.06);
+      const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+      const mainTop = homeMain.getBoundingClientRect().top + window.scrollY;
+      const imageTop = Math.max(headerHeight, window.innerHeight - detailHeight - gap - peek);
+      homeMain.style.setProperty('--home-main-padding', Math.max(0, imageTop - mainTop) + 'px');
+    };
+    layoutHome();
+    window.addEventListener('resize', layoutHome);
+    if (document.fonts) document.fonts.ready.then(layoutHome);
+  }
+
+  /* ---------- Filter: toont alleen de projecten van de gekozen categorie ---------- */
+  const filterButtons = document.querySelectorAll('.project-filter button');
+  if (filterButtons.length && grid) {
+    const items = grid.querySelectorAll(':scope > [class*="col-"]');
+    filterButtons.forEach((btn) => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      grid.dataset.filter = f;
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      items.forEach((item) => {
+        item.hidden = f !== 'all' && item.dataset.category !== f;
+      });
+    }));
+  }
 
   /* ---------- Projectdetail ---------- */
   const text = document.querySelector('.project-text');
