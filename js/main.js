@@ -44,6 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* Versienummer in footer (uit js/version.js) */
+  const version = document.getElementById('version');
+  if (version && window.SITE_VERSION) version.textContent = 'v' + window.SITE_VERSION;
+
   /* Beelden: fade-in zodra geladen, verbergen als bestand ontbreekt */
   document.querySelectorAll('.project-figure img').forEach((img) => {
     const loaded = () => img.classList.add('is-loaded');

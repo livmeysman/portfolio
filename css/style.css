@@ -461,3 +461,4 @@ body.lightbox-open { overflow: hidden; }
   font-size: 0.78125rem; /* 12.5px */
 }
 .site-footer p { margin: 0; }
+.site-version { margin-left: 0.25em; }
