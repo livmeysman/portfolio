@@ -2,6 +2,16 @@
    Liv Meysman — Portfolio
    ========================================================== */
 
+/* Nette adressen: ".html" (en "index.html") weglaten in de adresbalk, bv. livmeysman.com/folded.
+   Alleen online; lokaal (file://) blijft het adres zoals het is. */
+(() => {
+  if (location.protocol === 'file:') return;
+  const clean = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  if (clean !== location.pathname) {
+    history.replaceState(null, '', clean + location.search + location.hash);
+  }
+})();
+
 /* Accentkleur wisselt bij elke refresh: blauw, groen of paars (nooit twee keer na elkaar dezelfde) */
 (() => {
   const colors = ['#1fb7fd'];
@@ -47,6 +57,23 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Versienummer in footer (uit js/version.js) */
   const version = document.getElementById('version');
   if (version && window.SITE_VERSION) version.textContent = 'v' + window.SITE_VERSION;
+
+  /* Projectfoto's: geen link-adres onderaan het scherm bij hover.
+     Het adres wordt uit de link gehaald en de klik wordt hier afgehandeld
+     (Cmd/Ctrl-klik en middelste muisknop openen nog steeds een nieuw tabblad). */
+  document.querySelectorAll('a.project-card[href]').forEach((card) => {
+    const url = card.getAttribute('href');
+    card.removeAttribute('href');
+    card.setAttribute('role', 'link');
+    card.tabIndex = 0;
+    const openNewTab = () => window.open(url, '_blank', 'noopener');
+    card.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) openNewTab();
+      else window.location.href = url;
+    });
+    card.addEventListener('auxclick', (e) => { if (e.button === 1) openNewTab(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') window.location.href = url; });
+  });
 
   /* Beelden: fade-in zodra geladen, verbergen als bestand ontbreekt */
   document.querySelectorAll('.project-figure img').forEach((img) => {

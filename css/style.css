@@ -177,6 +177,7 @@ a:focus-visible { color: var(--color-accent); }
 
 /* ---------- Projectgrid ---------- */
 .project-card {
+  cursor: pointer;
   display: block;
   color: inherit;
 }
