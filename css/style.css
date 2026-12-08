@@ -494,20 +494,32 @@ body.lightbox-open { overflow: hidden; }
 .about-contact { display: none; }
 .about-education-heading { display: none; }   /* kop "Education" enkel op telefoon */
 @media (max-width: 767.98px) {
-  .page-about .site-main { padding-top: 0.875rem; }   /* socials vlak onder de grijze lijn van de header */
+  .page-about .site-main { padding-top: 0; }
   .about-row { margin-left: 0; margin-right: 0; }
   .about-row > * { padding-left: 0; padding-right: 0; }
   .about-left { display: contents; }          /* intro en scholen los van elkaar kunnen verplaatsen */
 
-  .about-contact { order: 1; width: 100%; display: block; font-style: normal; margin: 0; }
+  /* Bovenste deel (socials + intro + lijn) staat vast; Projects / Exhibitions e.d. schuiven eronder door */
+  .about-contact {
+    order: 1; width: 100%; display: block; font-style: normal; margin: 0;
+    padding-top: 0.875rem;                    /* socials vlak onder de grijze lijn van de header */
+    position: sticky;
+    top: var(--header-h, 3rem);
+    z-index: 2;
+    background: var(--color-bg);
+  }
 
-  /* Intro een stuk lager, met daaronder een grijze lijn over de volle breedte */
+  /* Intro een stuk lager (witruimte hoort bij het vaste deel), met daaronder een grijze lijn */
   .about-intro {
     order: 2;
     flex: 0 0 calc(100% + 2 * var(--site-gutter));
-    margin: 15.5rem calc(-1 * var(--site-gutter)) 0;   /* ~1 cm lager dan voorheen (13rem) */
-    padding: 0 var(--site-gutter) 0.75rem;   /* zelfde afstand als naam → lijn in de header */
+    margin: 0 calc(-1 * var(--site-gutter));
+    padding: 10.75rem var(--site-gutter) 0.75rem;   /* boven: ruimte tot de socials; onder: zelfde als naam → lijn */
     border-bottom: 1px solid #e3e5e8;
+    position: sticky;
+    top: calc(var(--header-h, 3rem) + 0.875rem + 2.8em);   /* net onder de socials (2 regels) */
+    z-index: 2;
+    background: var(--color-bg);
   }
 
   .about-right     { order: 3; margin-top: 1.5rem; }
