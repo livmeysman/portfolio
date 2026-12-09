@@ -304,6 +304,10 @@ a:focus-visible { color: var(--color-accent); }
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
   .page-project .project-text { height: 100%; padding: 0; display: flex; flex-direction: column; }
+  /* In de browser van Instagram loopt de pagina door tot de onderrand van het scherm (geen balk onderaan):
+     hoger tekstvak, zodat je evenveel van de foto's ziet als in Safari */
+  .in-app .page-project .row.g-grid > :has(> .project-text) { height: 250px; }
+  .in-app .page-project .project-text { padding-bottom: 2.125rem; }   /* vrij van het streepje onderaan de iPhone */
   .page-project .project-heading {
     flex: none;
     margin: 0;

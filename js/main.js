@@ -24,6 +24,9 @@
   try { localStorage.setItem('accent', pick); } catch (e) {}
 })();
 
+/* Geopend vanuit Instagram/Facebook: klasse in-app, zodat CSS het tekstvak kan bijstellen */
+if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) document.documentElement.classList.add('in-app');
+
 /* Pagina tonen zodra alles geladen is (na max. 8 seconden in elk geval) */
 (() => {
   const show = () => document.documentElement.classList.remove('is-loading');
