@@ -166,6 +166,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', layoutText);
     if (document.fonts) document.fonts.ready.then(layoutText);
 
+    // Telefoon: lijntje onder de titel zodra je in de tekst scrollt (niet als alle tekst past)
+    const body = text.querySelector('.project-body');
+    if (body) {
+      const updateLine = () => {
+        text.classList.toggle('is-scrolled', !text.classList.contains('fits') && body.scrollTop > 0);
+      };
+      const updateFit = () => {
+        const spare = (parseFloat(getComputedStyle(body).paddingBottom) || 0) + 4; // witruimte onder de tekst telt niet mee
+        const fits = body.scrollHeight - body.clientHeight <= spare;
+        text.classList.toggle('fits', fits);
+        if (fits) body.scrollTop = 0;
+        updateLine();
+      };
+      body.addEventListener('scroll', updateLine, { passive: true });
+      window.addEventListener('resize', updateFit);
+      if (document.fonts) document.fonts.ready.then(updateFit);
+      updateFit();
+    }
+
     // Teller (1/8): toont welk beeld onderaan het scherm, naast de tekst staat
     const current = text.querySelector('.js-current');
     const total = text.querySelector('.js-total');
