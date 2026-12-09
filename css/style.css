@@ -303,22 +303,22 @@ a:focus-visible { color: var(--color-accent); }
   .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
   .page-project .project-specs { margin-bottom: 0; }   /* tekst ~0,5 cm lager, dichter bij de onderrand */
 
-  /* Alternatief (body.one-photo): één volledige foto in beeld, tekst start op de fotolijn en scrollt apart */
-  .page-project.one-photo { --grid-gap: 1px; }
-  .page-project.one-photo .row.g-grid > :has(> .project-images) {
+  /* Alternatief (body.two-photos): altijd twee volledige foto's in beeld, tekst start eronder en scrollt apart */
+  .page-project.two-photos { --grid-gap: 1px; }
+  .page-project.two-photos .row.g-grid > :has(> .project-images) {
     flex: none;
-    height: 75vw;                  /* één foto van 4:3 over de volle breedte */
+    height: calc(150vw + 1px);      /* twee foto's van 4:3 over de volle breedte + lijntje ertussen */
     scroll-snap-type: y mandatory;
   }
-  .page-project.one-photo .project-images { gap: var(--grid-gap); }
-  .page-project.one-photo .project-images img { scroll-snap-align: start; scroll-snap-stop: always; }
-  .page-project.one-photo .row.g-grid > :has(> .project-text) {
+  .page-project.two-photos .project-images { gap: var(--grid-gap); }
+  .page-project.two-photos .project-images img { scroll-snap-align: start; scroll-snap-stop: always; }
+  .page-project.two-photos .row.g-grid > :has(> .project-text) {
     flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .page-project.one-photo .project-text { padding-bottom: 2rem; }
+  .page-project.two-photos .project-text { padding-bottom: 2rem; }
 
   /* Geen "verend" scrollen voorbij boven- of onderkant (alle pagina's): de witte delen staan echt vast */
   html, body { overscroll-behavior-y: none; }
@@ -357,7 +357,12 @@ a:focus-visible { color: var(--color-accent); }
 /* Donker onderschrift voor lichte foto's (klasse is-dark op figcaption) */
 .project-info.is-dark,
 .project-info.is-dark .project-title,
-.project-info.is-dark .project-year { color: #b4b4b4; }
+.project-info.is-dark .project-year { color: #8f969e; }
+
+/* Nog donkerder, voor middelgrijze foto's (klasse is-darker) */
+.project-info.is-darker,
+.project-info.is-darker .project-title,
+.project-info.is-darker .project-year { color: #656c74; }
 
 @media (prefers-reduced-motion: reduce) {
   .project-figure img,
