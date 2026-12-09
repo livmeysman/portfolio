@@ -273,6 +273,7 @@ a:focus-visible { color: var(--color-accent); }
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
   .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
+  .page-project .project-specs { margin-bottom: 0; }   /* tekst ~0,5 cm lager, dichter bij de onderrand */
   .page-project .row.g-grid { --bs-gutter-y: 0; }   /* geen extra wit lijntje tussen beelden en tekst */
   .page-project .row.g-grid > :has(> .project-images) {
     position: relative;
