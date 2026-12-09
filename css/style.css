@@ -278,6 +278,10 @@ a:focus-visible { color: var(--color-accent); }
   }
   .page-project .project-images { background: var(--color-bg); }   /* witte lijntjes tussen de beelden */
 
+  /* Geen "verend" scrollen voorbij boven- of onderkant: de witte delen (header en tekst) staan echt vast */
+  html:has(body.page-project),
+  body.page-project { overscroll-behavior-y: none; }
+
   /* Tekst die op telefoon wegvalt (span.hide-mobile) of enkel op telefoon verschijnt (span.show-mobile) */
   .hide-mobile { display: none; }
   .show-mobile { display: inline; }
