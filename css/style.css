@@ -266,12 +266,13 @@ a:focus-visible { color: var(--color-accent); }
   .page-project .row.g-grid > :has(> .project-text) {
     order: 1 !important;          /* tekst na de beelden (overschrijft order-first) */
     position: sticky;
-    bottom: -1px;                 /* 1px voorbij de onderrand: geen flikkerend lijntje eronder */
+    bottom: 0;
+    box-shadow: 0 2px 0 0 var(--color-bg);   /* wit randje eronder tegen flikkerende lijntjes (neemt geen plaats in) */
     z-index: 2;                   /* tekst ligt boven de beelden */
     background: var(--color-bg);
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
-  .page-project .project-text { padding-top: 0.75rem; padding-bottom: calc(1rem + 1px); }
+  .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
   .page-project .row.g-grid { --bs-gutter-y: 0; }   /* geen extra wit lijntje tussen beelden en tekst */
   .page-project .row.g-grid > :has(> .project-images) {
     position: relative;
