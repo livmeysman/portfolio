@@ -303,6 +303,23 @@ a:focus-visible { color: var(--color-accent); }
   .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
   .page-project .project-specs { margin-bottom: 0; }   /* tekst ~0,5 cm lager, dichter bij de onderrand */
 
+  /* Alternatief (body.one-photo): één volledige foto in beeld, tekst start op de fotolijn en scrollt apart */
+  .page-project.one-photo { --grid-gap: 1px; }
+  .page-project.one-photo .row.g-grid > :has(> .project-images) {
+    flex: none;
+    height: 75vw;                  /* één foto van 4:3 over de volle breedte */
+    scroll-snap-type: y mandatory;
+  }
+  .page-project.one-photo .project-images { gap: var(--grid-gap); }
+  .page-project.one-photo .project-images img { scroll-snap-align: start; scroll-snap-stop: always; }
+  .page-project.one-photo .row.g-grid > :has(> .project-text) {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .page-project.one-photo .project-text { padding-bottom: 2rem; }
+
   /* Geen "verend" scrollen voorbij boven- of onderkant (alle pagina's): de witte delen staan echt vast */
   html, body { overscroll-behavior-y: none; }
 
