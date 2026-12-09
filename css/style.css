@@ -260,31 +260,48 @@ a:focus-visible { color: var(--color-accent); }
   /* Tekst op projectpagina's houdt wel zijn marge */
   .project-text { padding-left: var(--site-gutter); padding-right: var(--site-gutter); }
 
-  /* Projectpagina: eerst de beelden, de tekst staat vast onderaan het scherm
-     en de beelden schuiven erboven voorbij */
+  /* Projectpagina: de pagina zelf scrolt niet. Header bovenaan, tekst onderaan staan vast;
+     enkel de beelden ertussen scrollen. Zo klapt de zoekbalk van Safari niet in/uit
+     en springt de tekst niet meer. */
+  body.page-project {
+    height: 100vh;                /* oudere browsers */
+    height: 100dvh;               /* precies de zichtbare schermhoogte */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-project .site-header { flex: none; }
+  .page-project .site-main,
+  .page-project .site-main > .container-fluid,
+  .page-project .site-main .row.g-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
   .page-project .site-main { padding-top: 0; }
+  .page-project .row.g-grid { flex-wrap: nowrap; --bs-gutter-y: 0; }
+  .page-project .row.g-grid > * { width: 100%; margin-top: 0; }
+
+  /* Beelden: het enige deel dat scrolt */
+  .page-project .row.g-grid > :has(> .project-images) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-project .project-images { background: var(--color-bg); }   /* witte lijntjes tussen de beelden */
+
+  /* Tekst: vast onderaan, met grijze lijn erboven */
   .page-project .row.g-grid > :has(> .project-text) {
     order: 1 !important;          /* tekst na de beelden (overschrijft order-first) */
-    position: sticky;
-    bottom: 0;
-    /* Safari (iPhone): de tekst blijft op dezelfde plek staan als de zoekbalk onderaan in- of uitklapt.
-       dvh = huidige schermhoogte, svh = schermhoogte mét zoekbalk; het verschil houdt de tekst op zijn plek. */
-    bottom: calc(100dvh - 100svh);
-    box-shadow: 0 2px 0 0 var(--color-bg);   /* wit randje eronder tegen flikkerende lijntjes (neemt geen plaats in) */
-    /* wit vlak onder de tekst dat de ruimte opvult als de zoekbalk weg is */
-    box-shadow: 0 calc(100lvh - 100svh + 2px) 0 0 var(--color-bg);
-    z-index: 2;                   /* tekst ligt boven de beelden */
+    flex: none;
     background: var(--color-bg);
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
   .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
   .page-project .project-specs { margin-bottom: 0; }   /* tekst ~0,5 cm lager, dichter bij de onderrand */
-  .page-project .row.g-grid { --bs-gutter-y: 0; }   /* geen extra wit lijntje tussen beelden en tekst */
-  .page-project .row.g-grid > :has(> .project-images) {
-    position: relative;
-    z-index: 1;
-  }
-  .page-project .project-images { background: var(--color-bg); }   /* witte lijntjes tussen de beelden */
 
   /* Geen "verend" scrollen voorbij boven- of onderkant (alle pagina's): de witte delen staan echt vast */
   html, body { overscroll-behavior-y: none; }
