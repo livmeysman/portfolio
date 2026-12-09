@@ -266,21 +266,21 @@ a:focus-visible { color: var(--color-accent); }
   .page-project .row.g-grid > :has(> .project-text) {
     order: 1 !important;          /* tekst na de beelden (overschrijft order-first) */
     position: sticky;
-    bottom: 0;
+    bottom: -1px;                 /* 1px voorbij de onderrand: geen flikkerend lijntje eronder */
     z-index: 2;                   /* tekst ligt boven de beelden */
     background: var(--color-bg);
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
   }
-  .page-project .project-text { padding-top: 0.75rem; padding-bottom: 1rem; }
+  .page-project .project-text { padding-top: 0.75rem; padding-bottom: calc(1rem + 1px); }
+  .page-project .row.g-grid { --bs-gutter-y: 0; }   /* geen extra wit lijntje tussen beelden en tekst */
   .page-project .row.g-grid > :has(> .project-images) {
     position: relative;
     z-index: 1;
   }
   .page-project .project-images { background: var(--color-bg); }   /* witte lijntjes tussen de beelden */
 
-  /* Geen "verend" scrollen voorbij boven- of onderkant: de witte delen (header en tekst) staan echt vast */
-  html:has(body.page-project),
-  body.page-project { overscroll-behavior-y: none; }
+  /* Geen "verend" scrollen voorbij boven- of onderkant (alle pagina's): de witte delen staan echt vast */
+  html, body { overscroll-behavior-y: none; }
 
   /* Tekst die op telefoon wegvalt (span.hide-mobile) of enkel op telefoon verschijnt (span.show-mobile) */
   .hide-mobile { display: none; }
@@ -506,9 +506,9 @@ body.lightbox-open { overflow: hidden; }
   /* Bovenste deel (socials + intro + lijn) staat vast; Projects / Exhibitions e.d. schuiven eronder door */
   .about-contact {
     order: 1; width: 100%; display: block; font-style: normal; margin: 0;
-    padding-top: 0.875rem;                    /* socials vlak onder de grijze lijn van de header */
+    padding-top: calc(0.875rem + 1px);        /* socials vlak onder de grijze lijn van de header */
     position: sticky;
-    top: var(--header-h, 3rem);
+    top: calc(var(--header-h, 3rem) - 1px);   /* 1px overlap met de header: geen flikkerend lijntje */
     z-index: 2;
     background: var(--color-bg);
   }
@@ -521,7 +521,7 @@ body.lightbox-open { overflow: hidden; }
     padding: 10.75rem var(--site-gutter) 0.75rem;   /* boven: ruimte tot de socials; onder: zelfde als naam → lijn */
     border-bottom: 1px solid #e3e5e8;
     position: sticky;
-    top: calc(var(--header-h, 3rem) + 0.875rem + 2.8em);   /* net onder de socials (2 regels) */
+    top: calc(var(--header-h, 3rem) + 0.875rem + 2.8em - 1px);   /* net onder de socials, 1px overlap */
     z-index: 2;
     background: var(--color-bg);
   }
