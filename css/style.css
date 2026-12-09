@@ -267,7 +267,12 @@ a:focus-visible { color: var(--color-accent); }
     order: 1 !important;          /* tekst na de beelden (overschrijft order-first) */
     position: sticky;
     bottom: 0;
+    /* Safari (iPhone): de tekst blijft op dezelfde plek staan als de zoekbalk onderaan in- of uitklapt.
+       dvh = huidige schermhoogte, svh = schermhoogte mét zoekbalk; het verschil houdt de tekst op zijn plek. */
+    bottom: calc(100dvh - 100svh);
     box-shadow: 0 2px 0 0 var(--color-bg);   /* wit randje eronder tegen flikkerende lijntjes (neemt geen plaats in) */
+    /* wit vlak onder de tekst dat de ruimte opvult als de zoekbalk weg is */
+    box-shadow: 0 calc(100lvh - 100svh + 2px) 0 0 var(--color-bg);
     z-index: 2;                   /* tekst ligt boven de beelden */
     background: var(--color-bg);
     border-top: 1px solid #e3e5e8; /* zelfde grijze lijn als onder de header */
