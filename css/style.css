@@ -316,6 +316,22 @@ a:focus-visible { color: var(--color-accent); }
   /* Projecten starten direct onder de header */
   .page-home .site-main { padding-top: 0; }
 
+  /* Volgorde op de homepagina (telefoon) */
+  #project-grid > :has(img[src^="images/perilla/"]) { order: 5; }
+  #project-grid > :has(img[src^="images/graduation/"]) { order: 1; }
+  #project-grid > :has(img[src^="images/decollage/"]) { order: 2; }
+  #project-grid > :has(img[src^="images/dustjackets/"]) { order: 3; }
+  #project-grid > :has(img[src^="images/bookshop/"]) { order: 4; }
+  #project-grid > :has(img[src^="images/folded/"]) { order: 6; }
+  #project-grid > :has(img[src^="images/niceweather/"]) { order: 9; }
+  #project-grid > :has(img[src^="images/dorien/"]) { order: 8; }
+  #project-grid > :has(img[src^="images/magic/"]) { order: 7; }
+  #project-grid > :has(img[src^="images/firstthing/"]) { order: 10; }
+  #project-grid > :has(img[src^="images/flyout/"]) { order: 11; }
+  #project-grid > :has(img[src^="images/thanks/"]) { order: 12; }
+  #project-grid > :has(img[src^="images/teatogo/"]) { order: 13; }
+  #project-grid > :has(img[src^="images/think/"]) { order: 14; }
+
   /* Dunne lijn onder de vaste header */
   .page-home .site-header,
   .page-about .site-header { border-bottom: 1px solid #e3e5e8; }
