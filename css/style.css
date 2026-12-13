@@ -10,7 +10,7 @@
   --color-placeholder: #2a2a2a; /* achtergrond zolang beeld laadt */
 
   /* Typografie — naam van de font-family vind je in je Adobe Fonts web project */
-  --font-serif: "dejanire-text", Georgia, "Times New Roman", serif;
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-size-base: 0.96875rem; /* 15.5px */
 
